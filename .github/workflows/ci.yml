@@ -3,23 +3,14 @@ name: Tests and Lint
 on: [push]
 
 jobs:
-  tests:
+  tests_and_lint:
     runs-on: ubuntu-latest
-    name: tests
+    name: tests and lint
     steps:
     - uses: actions/checkout@v4
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pytest
+        pip install pytest pylint
         pytest sample.py
-  lint:
-    runs-on: ubuntu-latest
-    name: lint
-    steps:
-    - uses: actions/checkout@v4
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pylint
         pylint sample.py
